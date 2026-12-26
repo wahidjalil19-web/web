@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS AOS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <title>XII TKR 1 - Class Website</title>
+    <style>
+
+/* Ubah kursor jadi tangan saat diarahkan ke foto galeri */
+#galeri img,
+.gallery-item img,
+.gallery-card img {
+    cursor: pointer;
+}
+
+/* Kotak Foto Galeri di Pop-up */
+.gallery-modal-content {
+    background: #1a1a1a;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 85vw;
+    max-height: 85vh;
+    position: relative;
+    animation: zoomPop 0.25s ease;
+}
+
+.gallery-modal-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Tombol Segitiga / Panah Kiri & Kanan */
+.gallery-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    background: rgba(255, 107, 0, 0.75); /* Oranye transparan */
+    font-size: 24px;
+    font-weight: bold;
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10000;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-nav:hover {
+    background: #ff6b00;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-prev {
+    left: 20px;
+}
+
+.gallery-next {
+    right: 20px;
+}
+
+/* Agar tetap rapi di layar HP */
+@media (max-width: 600px) {
+    .gallery-nav {
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+        font-size: 18px;
+    }
+    .gallery-prev { left: 10px; }
+    .gallery-next { right: 10px; }
+}
+
+.student-card,
+.org-card {
+    cursor: pointer;
+}
+
+/* Efek kursor tangan saat kartu diarahkan */
+.student-card {
+    cursor: pointer;
+}
+
+/* Latar Belakang Gelap Pop-up */
+.foto-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Kotak Foto & Nama */
+.foto-modal-content {
+    background: #1a1a1a;
+    padding: 18px 18px 25px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+    animation: zoomPop 0.25s ease;
+}
+
+.foto-modal-content img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.modal-absen {
+    color: #e0e0e0;
+    font-size: 1.15rem;
+    margin: 4px 0;
+}
+
+.modal-nama {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin: 4px 0 0;
+    font-weight: 600;
+}
+
+/* Tombol Silang (X) */
+.foto-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: #ff6b00;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 32px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes zoomPop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   KRITIK & SARAN STYLE
+   ========================================================= */
+.feedback-section {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.feedback-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.feedback-title span {
+    color: #ff6b00;
+}
+
+.feedback-subtitle {
+    color: #a0aec0;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0b0f14;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: #ff6b00;
+}
+
+textarea.form-input {
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #ff6b00;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #e05d00;
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.4);
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    background-color: #0b0f14;
+    padding: 15px 0;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    position: relative;
+    padding-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+        /* Container Utama */
+.students-section {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Box Input Search */
+.student-search-box {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.student-search-box input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #12181f;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.student-search-box input:focus {
+    border-color: #ff6b00;
+    box-shadow: 0 0 10px rgba(255, 107, 0, 0.4);
+}
+
+/* Grid Layout 2x2 (2 Kolom) */
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+}
+
+/* Base Kartu Siswa */
+.student-card {
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff6b00;
+}
+
+/* Efek Kilau (Shimmer) saat Hover */
+.student-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    pointer-events: none;
+}
+
+.student-card:hover::before {
+    left: 125%;
+}
+
+.student-img {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 2px solid #ff6b00;
+    padding: 2px;
+    overflow: hidden;
+}
+
+.student-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.student-absent {
+    color: #ff6b00;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.student-name {
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+/* Container Utama */
+.students-section {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Box Input Search */
+.student-search-box {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.student-search-box input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #12181f;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.student-search-box input:focus {
+    border-color: #ff6b00;
+    box-shadow: 0 0 10px rgba(255, 107, 0, 0.4);
+}
+
+
+/* Base Kartu Siswa */
+.student-card {
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff6b00;
+}
+
+/* Efek Kilau (Shimmer) saat Hover */
+.student-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    pointer-events: none;
+}
+
+.student-card:hover::before {
+    left: 125%;
+}
+
+.student-img {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 2px solid #ff6b00;
+    padding: 2px;
+    overflow: hidden;
+}
+
+.student-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.student-absent {
+    color: #ff6b00;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.student-name {
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+/* Masukkan semua aturan animasi & garis kilau di sini */
+.student-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.student-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-25deg);
+    transition: 0.75s;
+}
+
+.student-card:hover::before {
+    left: 125%;
+}
+
+/* Container Utama Galeri Scroll Horizontal */
+.gallery-scroll-wrapper {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+/* Box Tempat Scroll (Flexbox dengan Overflow Horizontal) */
+.gallery-scroll-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 15px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Kustomisasi Scrollbar agar Elegan */
+.gallery-scroll-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-scroll-container::-webkit-scrollbar-track {
+    background: #12181f;
+    border-radius: 10px;
+}
+
+.gallery-scroll-container::-webkit-scrollbar-thumb {
+    background: #ff6b00;
+    border-radius: 10px;
+}
+
+/* Setiap Item Terdiri dari 2 Kartu (Atas & Bawah) */
+.scroll-column {
+    flex: 0 0 calc(50% - 6px); /* Mengunci lebar agar pas 2 kolom terlihat di layar */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-snap-align: start;
+}
+
+/* Style Kartu Kenangan */
+.memory-card {
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.memory-card:hover {
+    border-color: #ff6b00;
+}
+
+.memory-img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.memory-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memory-absent {
+    color: #ff6b00;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.memory-name {
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+    word-wrap: break-word;
+}
+/* Styling Tombol Show More / Lihat Semua */
+.btn-show-more {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 24px;
+    background: transparent;
+    color: #ff6b00;
+    border: 2px solid #ff6b00;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-show-more:hover {
+    background: #ff6b00;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.4);
+}
+
+       /* =========================================================
+   DAFTAR SISWA 2 KOLOM + SEARCH BOX
+   ========================================================= */
+.students-section {
+    max-width: 600px; /* Lebar dibatasi agar 2 kolom tetap rapi dan tidak terlalu lebar */
+    margin: 40px auto;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
+
+/* Box Input Pencarian (Di Atas) */
+.student-search-box {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.student-search-box input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #12181f;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.student-search-box input:focus {
+    border-color: #ff6b00;
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.4);
+}
+
+/* Layout Grid Kunci 2 Kolom Sejajar */
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) !important; /* Dipaksa selalu 2 kolom (2 di atas, 2 di bawahnya, dst) */
+    gap: 15px;
+}
+
+/* Base Styling Kartu Siswa */
+.student-card {
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 18px 10px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff6b00;
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.2);
+}
+
+.student-img {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 2px solid #ff6b00;
+    padding: 2px;
+    overflow: hidden;
+}
+
+.student-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.student-absent {
+    color: #ff6b00;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.student-name {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+    word-wrap: break-word;
+} 
+/* =========================================================
+   ANIMASI TEKS DESKRIPSI & KALIMAT PENJELAS (SERAGAM)
+   ========================================================= */
+
+/* Teks deskripsi di bawah judul (Informasi Kelas, Media Sosial, dll) */
+.section-desc, 
+#about p, 
+#sosmed p, 
+#struktur p, 
+#galery p {
+    animation: fadeInUp 0.8s ease-out forwards;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efek saat kalimat penjelas disentuh / di-hover */
+.section-desc:hover, 
+#about p:hover, 
+#sosmed p:hover {
+    color: #ffffff;
+    transform: translateX(4px); /* Bergeser sedikit ke kanan saat di-hover */
+}
+
+/* =========================================================
+   PENYESUAIAN ANIMASI KHUSUS PER SECTION
+   ========================================================= */
+
+/* 1. INFORMASI KELAS (Kalimat & Konten) */
+.about-content {
+    animation: fadeInUp 0.9s ease-out forwards;
+}
+
+.about-text p {
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+/* 2. MEDIA SOSIAL (Teks & Tombol Opsi) */
+.social-wrapper {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.social-card span, 
+.social-item a {
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block;
+}
+
+.social-card:hover span {
+    transform: scale(1.05);
+    color: #ff6b00;
+}
+
+/* 3. STRUKTUR ORGANISASI (Teks Nama & Jabatan) */
+.org-role, .org-name {
+    transition: transform 0.3s ease;
+}
+
+.org-card:hover .org-role {
+    transform: translateY(-2px);
+}
+
+.org-card:hover .org-name {
+    color: #ff6b00; /* Nama berubah oranye saat kartunya di-hover */
+}
+
+/* 4. GALERI KENANGAN (Teks Caption Foto jika Ada) */
+.gallery-caption {
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.gallery-item:hover .gallery-caption {
+    color: #ff6b00;
+}
+
+        
+        /* --- 1. ANIMASI MUNCUL SAAT HALAMAN DIBUKA (FADE IN UP) --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Terapkan ke Judul dan Kartu */
+.section-title, .about-image-card {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* --- 2. ANIMASI KILATAN CAHAYA PADA KARTU (SHIMMER EFFECT) --- */
+.org-card, .gallery-item, .students-section {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+}
+
+.org-card::before, .gallery-item::before, .students-section {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Efek kilatan jalan saat kursor di atas kartu */
+.org-card:hover::before, .gallery-item:hover::before, .students-sectio:hover::before {
+    left: 125%;
+}
+
+/* --- 3. ANIMASI HOVER MELAYANG & GLOW ORANYE --- */
+.org-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(255, 107, 0, 0.25);
+    border-color: #ff6b00;
+}
+
+/* Foto Profil Berputar / Membesar Halus saat Card Di-hover */
+.org-card:hover .org-img {
+    transform: scale(1.1) rotate(3deg);
+    border-color: #ffffff;
+}
+
+.org-img {
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+/* --- 4. ANIMASI BERDENYUT HALUS PADA BADGE / BUTTON (PULSE) --- */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(255, 107, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+    }
+}
+
+/* Terapkan denyutan pada tombol utama */
+.btn-cta {
+    animation: pulseGlow 2s infinite;
+}
+
+/* --- CONTAINER STRUKTUR --- */
+
+/* Container Utama diset selebar 100% tanpa batasan sempit */
+.org-container {
+    width: 100%;
+    max-width: 1280px; /* Diperbesar agar 4 kartu leluasa masuk */
+    margin: 30px auto 0;
+    padding: 0 10px;
+}
+
+/* Tingkat 1: Wali Kelas di tengah */
+.org-top {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.org-top .org-card {
+    width: 260px;
+}
+
+/* Tingkat 2: 4 Kartu Dipaksa 1 Baris Sejajar di Laptop */
+.org-bottom {
+    display: flex !important; /* Menggunakan Flexbox agar tidak turun ke bawah */
+    flex-wrap: nowrap; /* Dilarang turun ke baris baru */
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Base Style Kartu */
+.org-card {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px 10px 18px; /* Tambah padding atas agar lingkaran muat sempurna */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.org-img {
+    width: 105px; /* Diperbesar dari 75px ke 105px */
+    height: 105px; /* Sesuaikan tinggi agar tetap bulat presisi */
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 3px solid #ff6b00; /* Ketebalan garis oranye diperjelas */
+    padding: 3px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25); /* Efek glow oranye halus */
+}
+
+.org-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.org-role {
+    color: #ff6b00;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.org-name {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap; /* Menjaga nama tidak terpotong acak */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- KHUSUS TAMPILAN HP (MAX-WIDTH: 768PX) --- */
+@media (max-width: 768px) {
+    .org-bottom {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr); /* Di HP otomatis jadi 2 kolom x 2 baris */
+        gap: 10px;
+    }
+
+    .org-top .org-card {
+        width: 100%;
+        max-width: 240px;
+    }
+}
+
+.org-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto 0;
+}
+
+/* --- TINGKAT 1: KETUA (DI TENGAH) --- */
+.org-top {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.org-top .org-card {
+    width: 260px; /* Ukuran khusus kartu ketua */
+}
+
+/* --- TINGKAT 2: LAPTOP (4 KARTU SEJAJAR DI BAWAH KETUA) --- */
+.org-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Kolom sejajar di Laptop */
+    gap: 20px;
+    width: 100%;
+}
+
+/* --- STYLING KARTU PENGURUS --- */
+.org-card {
+    background: #12181f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.org-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff6b00;
+}
+
+.org-img {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 2px solid #ff6b00;
+    padding: 3px;
+    overflow: hidden;
+}
+
+.org-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.org-role {
+    color: #ff6b00;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.org-name {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* --- KHUSUS TAMPILAN HP (MAX-WIDTH: 768PX) --- */
+@media (max-width: 768px) {
+    /* Ketua tetap di atas tengah */
+    .org-top .org-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* Pengurus bawah dibuat 2 Kolom (Cabang 2 ke bawah) */
+    .org-bottom {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 12px;
+    }
+
+    .org-card {
+        padding: 15px 10px;
+    }
+
+    .org-img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .org-name {
+        font-size: 0.95rem;
+    }
+}
+
+.org-name {
+    color: #ffffff;
+    font-size: 0.85rem; /* Mengecilkan ukuran tulisan dari 1rem/1.1rem */
+    font-weight: 600;
+    
+    /* Mengizinkan nama panjang turun ke bawah (tidak terpotong) */
+    white-space: normal !important; 
+    overflow: visible !important;
+    word-wrap: break-word;
+    
+    line-height: 1.3;
+    margin-top: 4px;
+}
+
+/* --- BASE STYLE (LAPTOP / DESKTOP) --- */
+#home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* --- KHUSUS TAMPILAN HP (MAX-WIDTH: 768PX) --- */
+@media (max-width: 768px) {
+    #home {
+        height: 100dvh;
+        min-height: 100dvh;
+        padding: 0;
+    }
+
+    /* Mengubah kontainer gambar agar bisa di-swipe / di-scroll ke kanan-kiri */
+    .hero-bg-wrapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        -webkit-overflow-scrolling: touch; /* Membuat scroll di HP halus */
+        scroll-snap-type: x mandatory;
+    }
+
+    /* Gambar dipaksa melebar melebihi layar HP agar ada area yang bisa di-scroll */
+    .hero-bg-img {
+        width: auto;
+        height: 100%;
+        max-width: none;
+        object-fit: contain;
+        scroll-snap-align: center;
+    }
+
+    /* Mencegah teks dan tombol menutupi sentuhan scroll di HP */
+    .hero-content {
+        pointer-events: none;
+    }
+
+    .hero-content .btn-cta {
+        pointer-events: auto; /* Tombol tetap bisa diklik */
+    }
+}
+
+/* --- Tampilan Laptop (Tetap Diam & Normal) --- */
+#home {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(13, 17, 23, 1)), 
+                      url('https://i.ibb.co.com/RkQp6NhN/Whats-App-Image-2026-08-29-at-20-13-31.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* --- Khusus Layar HP (Efek Gerak Kanan-Kiri Saat Scroll) --- */
+@media (max-width: 768px) {
+    #home {
+        height: 100dvh;
+        min-height: 100dvh;
+        /* Ukuran background dibuat lebih lebar dari layar agar ada ruang untuk bergeser */
+        background-size: auto 100dvh; 
+        background-repeat: no-repeat;
+        /* Transisi halus saat posisi background bergeser */
+        transition: background-position 0.1s linear; 
+    }
+}
+
+        :root {
+            --bg-dark: #0d1117;
+            --card-bg: #161b22;
+            --primary: #ff6b00;
+            --primary-glow: rgba(255, 107, 0, 0.3);
+            --secondary: #e05e00;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR STICKY --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 17, 23, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary) !important;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- SECTION BASE STYLE --- */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+        }
+
+
+        
+        .section-title span {
+            color: #ff6b00;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* --- 1. HOME SECTION --- */
+        #home {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(13, 17, 23, 1)), 
+                        url('https://i.ibb.co.com/RkQp6NhN/Whats-App-Image-2026-08-29-at-20-13-31.jpg') center/cover no-repeat;
+            padding: 0 0.5px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.2s ease-in-out;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.9);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #e6edf3;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.6);
+        }
+
+        /* --- 2. TENTANG SECTION --- */
+        #tentang {
+            background-color: var(--card-bg);
+        }
+
+        .about-box {
+            max-width: 900px;
+            background: var(--bg-dark);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+        }
+
+        .about-box p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #c9d1d9;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .about-image-card {
+            width: 100%;
+            max-width: 900px;
+            height: 200px;
+            margin: 25px auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.5);
+        }
+
+        .about-image-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            width: 90%;
+            flex-wrap: wrap;
+        }
+
+      /* --- STAT BADGE (POLOS TANPA BOX / MIRIP GAMBAR KANAN) --- */
+.stat-badge {
+    flex: 1;
+    max-width: 250px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    
+    /* Menghilangkan latar belakang, border, dan padding kotak */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    
+    /* Menambahkan bayangan teks agar tulisan tetap terbaca di atas foto */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+        /* --- 3. MEDIA SECTION --- */
+        #media {
+            background-color: var(--bg-dark);
+        }
+
+        .social-card-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 20px;
+        }
+
+        .media-preview-card {
+            position: relative;
+            width: 320px;
+            height: 240px;
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            background-color: var(--card-bg);
+        }
+
+        .media-preview-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .media-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.4s ease;
+        }
+
+        .media-preview-card:hover .media-banner-img {
+            transform: scale(1.05);
+        }
+
+        .social-badge-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+
+        .social-badge-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        /* --- 4. STRUKTUR SECTION --- */
+        #struktur {
+            background-color: var(--card-bg);
+        }
+
+        .org-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 10px;
+            margin-top: 20px;
+        }
+
+        .org-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 25px 15px;
+            width: 100%;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .org-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px var(--primary-glow);
+        }
+
+        .org-avatar {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin-bottom: 12px;
+        }
+
+        .org-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: var(--bg-dark);
+        }
+
+        .org-role {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .org-name {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* --- 5. GALERY SECTION --- */
+        #galery {
+            background-color: var(--bg-dark);
+        }
+
+        .gallery-grid {
+    display: flex; /* Mengubah tata letak menjadi baris mendatar */
+    overflow-x: auto; /* Mengaktifkan fitur geser/scroll ke samping */
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory; /* Efek pas di tengah foto saat berhenti di-scroll */
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 20px;
+    padding: 10px 5px 20px 5px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gallery-grid::-webkit-scrollbar {
+    height: 8px; /* Ketebalan garis scrollbar horizontal */
+}
+
+.gallery-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.gallery-grid::-webkit-scrollbar-thumb {
+    background: var(--primary); /* Warna oranye sesuai tema */
+    border-radius: 10px;
+}
+
+.gallery-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+.gallery-item {
+    flex: 0 0 320px; /* Ukuran tetap tiap kartu foto di Laptop */
+    height: 240px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    scroll-snap-align: center; /* Foto otomatis mengunci di tengah saat berhenti di-scroll */
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+        footer {
+            background: var(--bg-dark);
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BREAKPOINT SELULER (HP) --- */
+
+/* --- Aturan Dasar (Desktop / Laptop) --- */
+#home {
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(13, 17, 23, 1)), 
+                url('https://i.ibb.co.com/RkQp6NhN/Whats-App-Image-2026-08-29-at-20-13-31.jpg') center/cover no-repeat;
+    padding: 0 20px;
+    min-height: 100vh; /* Tetap 100vh untuk laptop */
+}
+
+/* --- Khusus Tampilan HP (Max Width 768px) --- */
+@media (max-width: 768px) {
+    #home {
+        height: 100dvh; /* Mengunci tinggi tepat selebar layar HP */
+        min-height: 100dvh;
+        background-attachment: scroll; /* Mencegah bug zoom pada browser HP */
+        background-position: center center;
+        background-size: cover; /* Memastikan foto memenuhi seluruh area tanpa gepeng */
+        
+@media (max-width: 768px) {
+    .gallery-item {
+        flex: 0 0 80%; /* Di HP, tiap foto mengambil 80% lebar layar */
+        height: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .org-name {
+        font-size: 0.75rem !important; /* Diperkecil lagi di HP agar lebih pas */
+    }
+}
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 15px;
+    }
+
+    .hero-content {
+        margin-top: 0; /* Menghilangkan margin agar konten berada presisi di tengah layar HP */
+    }
+}
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 15px;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .nav-logo { font-size: 1.2rem; }
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+            .nav-links a { font-size: 0.75rem; padding: 4px 10px; }
+
+            #home { min-height: 100vh; padding: 100px 15px 40px; }
+            .hero-content h1 { font-size: 2.2rem; line-height: 1.2; }
+            .hero-content p { font-size: 0.95rem; margin-bottom: 25px; }
+            .btn-cta { padding: 12px 28px; font-size: 0.85rem; }
+
+            section { padding: 80px 16px 40px; }
+            .about-box { padding: 20px; }
+            .about-box p { font-size: 0.95rem; text-align: left; }
+            .about-image-card { height: 160px; }
+            .stat-badge { font-size: 0.8rem; padding: 6px 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .org-chart {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .org-avatar {
+                width: 75px;
+                height: 75px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+
+    <!-- Tombol Manual untuk Membuka Semua Daftar -->
+    <button id="btnToggle" class="btn-show-more" onclick="toggleShowAll()">Lihat Semua Siswa (34)</button>
+</section>
+    <nav>
+        <div class="nav-logo">XII TKR 1</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">HOME</a></li>
+            <li><a href="#tentang">INFORMASI</a></li>
+            <li><a href="#media">MEDIA</a></li>
+            <li><a href="#struktur">STRUKTUR</a></li>
+             <li><a href="#anggota">ANGGOTA</a></li>
+            <li><a href="#galery">GALERY</a></li>
+        </ul>
+    </nav>
+
+   <section id="home">
+    
+    <div class="hero-bg-wrapper">
+        <img src="https://i.ibb.co.com/RkQp6NhN/Whats-App-Image-2026-08-29-at-20-13-31.jpg" alt="Background XII TKR 1" class="hero-bg-img">
+    </div>
+
+    <!-- Teks & Tombol Konten -->
+    <div class="hero-content">
+        <h1>WELCOME TO<br><span>XII TKR 1</span></h1>
+        <p>Solidaritas Tanpa Batas, Teknik Kendaraan Ringan Otomotif</p>
+        <a href="#tentang" class="btn-cta">Jelajahi Kelas</a>
+    </div>
+</section>
+
+    <section id="tentang">
+        <h2 class="section-title" data-aos="fade-up"><span>Informasi</span> Kelas</h2>
+        <div class="about-box">
+            <p>Selamat datang di website resmi kelas <strong>XII TKR 1</strong>. Kami adalah keluarga besar siswa Teknik Kendaraan Ringan 1 yang berfokus pada keahlian otomotif, kedisiplinan, dan kekeluargaan yang erat.</p>
+            <p>Di sini, kami membagikan berbagai informasi seputar kegiatan bengkel, struktur organisasi.</p>
+        </div>
+
+        <div class="about-image-card">
+            <img src="https://i.ibb.co.com/ksnb4T2z/Whats-App-Image-2026-08-29-at-21-09-03.jpg" alt="XII TKR 1 Class Photo">
+            <div class="about-image-overlay">
+                <span class="stat-badge">34 STUDENTS</span>
+                <span class="stat-badge">31 BOYS</span>
+                <span class="stat-badge">3 GIRLS</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="media">
+    <h2 class="section-title" data-aos="fade-up"><span>Media</span> Sosial</h2>
+
+        <p class="section-subtitle">
+            Kisah mengalir di Instagram, kebersamaan di Spotify. Dua ruang, satu perjalanan diri.
+        </p>
+
+        <div class="social-card-grid">
+            <a href="https://www.instagram.com/xitkr1.smktupat?igsi=dmR6MjZyaWdoYzJj" class="media-preview-card" target="_blank">
+                <div class="social-badge-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </div>
+                <img src="https://i.ibb.co.com/8g9cMggP/Whats-App-Image-2026-08-29-at-22-00-41.jpg" alt="Instagram Class" class="media-banner-img">
+            </a>
+            
+            <a href="https://open.spotify.com/playlist/7DTxTyi0C13J8isWkk53WC?si=YhuDZEjnSiqcdGo8X1sAWQ&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="media-preview-card">
+                <div class="social-badge-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 0C5.376 0 0 5.377 0 12s5.376 12 12 12 12-5.377 12-12S18.624 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.899 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.019zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141 C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.18-.1.2-1.2-.42-.18-.6.42-1.2 1.02-1.38C9.36 6.18 16.44 6.42 20.88 9.06c.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.36z"/>
+                    </svg>
+                </div>
+                <img src="https://i.ibb.co.com/NdP5KqVs/Whats-App-Image-2026-08-29-at-22-32-59.jpg" alt="Spotify Playlist" class="media-banner-img">
+            </a>
+        </div>
+    </section>
+
+  <section id="struktur">
+    <h2 class="section-title" data-aos="fade-up"><span>Struktur</span> Organisasi</h2>
+    <div class="org-container">
+    
+        <div class="org-top">
+            <div class="org-card">
+                <div class="org-img">
+                    <img src="https://i.ibb.co.com/bpXnZxh/Whats-App-Image-2026-08-30-at-12-01-52.jpg" alt="Wali Kelas">
+                </div>
+                <span class="org-role">Wali Kelas</span>
+                <h3 class="org-name">IBU NUR AISYAH, S.pd.</h3>
+            </div>
+        </div>
+
+        
+        <div class="org-bottom">
+            <div class="org-card">
+                <div class="org-img">
+                    <img src="https://i.ibb.co.com/MxcgsbyL/Whats-App-Image-2026-08-30-at-16-40-16.jpg" alt="Ketua Kelas">
+                </div>
+                <span class="org-role">Ketua Kelas</span>
+                <h3 class="org-name">SEBASTIAN LM. SAGALA</h3>
+            </div>
+
+            <div class="org-card">
+                <div class="org-img">
+                    <img src="https://i.ibb.co.com/8gkLz47C/Whats-App-Image-2026-08-30-at-16-27-42.jpg" alt="Wakil Ketua">
+                </div>
+                <span class="org-role">Wakil Ketua</span>
+                <h3 class="org-name">NABIL IBNU DAFFA</h3>
+            </div>
+
+            <div class="org-card">
+                <div class="org-img">
+                    <img src="https://i.ibb.co.com/HTvbdtBk/Whats-App-Image-2026-08-30-at-13-38-22.jpg" alt="Sekretaris">
+                </div>
+                <span class="org-role">Sekretaris</span>
+                <h3 class="org-name">IDA AYU PUTU DEVI ARIANI</h3>
+            </div>
+
+            <div class="org-card">
+                <div class="org-img">
+                    <img src="https://i.ibb.co.com/wFH2fMMX/Whats-App-Image-2026-08-30-at-13-39-28.jpg" alt="Bendahara">
+                </div>
+                <span class="org-role">Bendahara</span>
+                <h3 class="org-name">NI KADEK SENI SUSILAWATI</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="anggota">
+    <h2 class="section-title" data-aos="fade-up"><span>Anggota</span> Kelas</h2>
+<!-- SEARCH BOX DI ATAS -->
+    <div class="student-search-box">
+        <input type="text" id="studentSearch" onkeyup="searchStudent()" placeholder="🔍 Cari nama siswa...">
+    </div>
+
+    <!-- GRID 2 SEJAJAR KIRI-KANAN (BERDERET KE BAWAH) -->
+    <div class="students-grid" id="studentsList">
+        
+        <!-- Baris 1 -->
+        <div class="student-card">
+            <div class="student-img"><img src="p" alt="Foto"></div>
+            <span class="student-absent">Absen 01</span>
+            <h3 class="student-name">ABDUL GHOFAR</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 02</span>
+            <h3 class="student-name">ADITYA RAMADHANA ANDRIANSARI</h3>
+        </div>
+
+        <!-- Baris 2 -->
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 03</span>
+            <h3 class="student-name">AHMAD KHAIRI ALI</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 04</span>
+            <h3 class="student-name">AHMAD RISFANTO</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 05</span>
+            <h3 class="student-name">DAVA RIFANI</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 06</span>
+            <h3 class="student-name">DIKHA APRILIYANTO</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 07</span>
+            <h3 class="student-name">IDA AYU PUTU DEVI ARIANI</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 8</span>
+            <h3 class="student-name">KADEK FEBRI WIRAWAN</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 09</span>
+            <h3 class="student-name">KOMANG EVAN IRAWAN</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 10</span>
+            <h3 class="student-name">M. AZKIANSYAH</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 11</span>
+            <h3 class="student-name">M. WISNU TAHRIR</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 12</span>
+            <h3 class="student-name">MADE BUDI HARTAWAN RADITYA</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 13</span>
+            <h3 class="student-name">MUHAMMAD GAZALI RAHMANI </h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 14</span>
+            <h3 class="student-name">MUHAMMAD HAIKAL PRATAM</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 15</span>
+            <h3 class="student-name">MUHAMMAD KHAIRUDDIN</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 16</span>
+            <h3 class="student-name">MUHAMMAD RASYA AKBAR AZANI</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 17</span>
+            <h3 class="student-name">MUHAMMAD RIFAN</h3>
+        </div>
+         <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 18</span>
+            <h3 class="student-name">MUHAMMAD RIZAL</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 19</span>
+            <h3 class="student-name">NABIL IBNU DAFFA</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 20</span>
+            <h3 class="student-name">NI KADEK SENI SUSILAWATI</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 21</span>
+            <h3 class="student-name">RADIPTO</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 22</span>
+            <h3 class="student-name">RAHMAD RIDHOANSYAH</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 23</span>
+            <h3 class="student-name">RAIHAN ADITYA</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 24</span>
+            <h3 class="student-name">RAYHAN MUGIAR PRADIPTA</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 25</span>
+            <h3 class="student-name">RISKY AXYAR M</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 26</span>
+            <h3 class="student-name">SEBASTIAN LM. SAGALA</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 27</span>
+            <h3 class="student-name">TIARA ISTIQOMAH RIYANTI</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 28</span>
+            <h3 class="student-name">TIO KAMANDAKA</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 29</span>
+            <h3 class="student-name">TONIANSYAH</h3>
+        </div>
+        <div class="student-card">
+            <div class="student-img"><img src="foto-siswa.jpg" alt="Foto"></div>
+            <span class="student-absent">Absen 30</span>
+            <h3 class="student-name">WAHID JALIL SUPRIYADI </h3>
+        </div>
+        
+        
+        
+
+
+        <!-- Tambahkan kartu siswa lainnya (otomatis tersusun 2x2 ke bawah) -->
+
+    </div>
+</section>
+    <section id="galery">
+    <h2 class="section-title" data-aos="fade-up"><span>Galery</span> Kenangan</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/tp28bQ7c/Whats-App-Image-2026-08-30-at-11-02-56.jpg" alt="Fotbar 1">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/W4ky4zX7/Whats-App-Image-2026-08-30-at-11-02-58-1.jpg" alt="Praktikum">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/rKXGmcmZ/Whats-App-Image-2026-08-30-at-11-02-58.jpg" alt="Bengkel">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/xtxs77qP/Whats-App-Image-2026-08-30-at-11-02-59.jpg" alt="Bengkel">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/Txh0NPTW/Whats-App-Image-2026-08-30-at-11-03-00-1.jpg" alt="Bengkel">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/5gVrQBcZ/Whats-App-Image-2026-08-30-at-11-03-00.jpg" alt="Bengkel">
+        </div>
+        <div class="gallery-item">
+            <img src="https://i.ibb.co.com/QvPvPZNy/Whats-App-Image-2026-08-30-at-11-05-43.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/0RL31Vcz/Whats-App-Image-2026-08-30-at-11-05-44.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/4RJ5g5p6/Whats-App-Image-2026-08-30-at-11-05-46.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/F4FhHdrN/Whats-App-Image-2026-08-30-at-11-05-47-1.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/Kcq5Tm08/Whats-App-Image-2026-08-30-at-11-05-47.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/CKQF9fT4/Whats-App-Image-2026-08-30-at-11-06-15.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/PvRSZSY7/Whats-App-Image-2026-08-30-at-11-06-17.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/wrKNwLQ5/Whats-App-Image-2026-08-30-at-11-07-47.jpghttps://via.placeholder.com/400x300" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/HTtfdBZk/Whats-App-Image-2026-08-30-at-11-07-57-1.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/8DNbSn18/Whats-App-Image-2026-08-30-at-11-07-57.jpg" alt="Bengkel">
+        </div>
+         <div class="gallery-item">
+            <img src="https://i.ibb.co.com/VWdJgyvK/Whats-App-Image-2026-08-30-at-11-07-58.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/3Y1P0f5m/Whats-App-Image-2026-08-30-at-11-09-21.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/2Dz7RsB/Whats-App-Image-2026-08-30-at-11-09-22-1.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/TqtZWz5d/Whats-App-Image-2026-08-30-at-11-09-22.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/cKhxj8DK/Whats-App-Image-2026-08-30-at-11-09-23-1.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/NhtqpsN/Whats-App-Image-2026-08-30-at-11-09-23.jpg" alt="Bengkel">
+        </div>
+          <div class="gallery-item">
+            <img src="https://i.ibb.co.com/9H9ndB1m/Whats-App-Image-2026-08-30-at-11-02-59.jpg" alt="Bengkel">
+        </div>
+    </div>
+</section>
+
+
+<section id="feedback" class="feedback-section">
+      <h2 class="section-title" data-aos="fade-up"><span>Kritik &</span> Saran</h2>
+     <p class="feedback-subtitle">Masukan kamu sangat berharga untuk perkembangan kelas kami🤝!</p>
+    <!-- URL Google Form yang berakhiran /formResponse -->
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLSeRs3lfxhOUVKrXK8JqhEBjmPo-EpnFmbalbpHm87d9ZVdWjQ/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+        <div class="form-group">
+            <!-- Ganti name="entry.123456789" sesuai ID Input Nama kamu -->
+            <input type="text" name="entry.28695200" placeholder="Nama Kamu (Opsional)" class="form-input">
+        </div>
+        <div class="form-group">
+            <!-- Ganti name="entry.987654321" sesuai ID Input Pesan kamu -->
+            <textarea name="entry.1216473928" rows="4" placeholder="Tulis kritik & saran kamu di sini..." required class="form-input"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Kirim Saran 🚀</button>
+    </form>
+
+    <!-- Iframe tersembunyi agar saat diklik kirim, halaman web tidak berpindah ke Google Form -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {alert('Terima kasih! Kritik & saran kamu berhasil terkirim.');}"></iframe>
+</section>
+
+<script>var submitted = false;</script>
+    <footer>
+        <p>&copy; 2026 XII TKR 1 - Teknik Kendaraan Ringan Otomotif</p>
+    </footer>
+
+    <script>
+
+window.addEventListener('scroll', () => {
+    // Hanya jalankan efek jika dibuka di layar HP (lebar <= 768px)
+    if (window.innerWidth <= 768) {
+        const homeSection = document.getElementById('home');
+        const scrollPosition = window.scrollY;
+        const maxScroll = homeSection.clientHeight;
+
+        // Menghitung persentase scroll (0% sampai 100%)
+        if (scrollPosition <= maxScroll) {
+            const scrollPercent = (scrollPosition / maxScroll) * 100;
+            
+            // Geser posisi background secara mendatar dari 0% (kiri) ke 100% (kanan)
+            homeSection.style.backgroundPosition = `${scrollPercent}% center`;
+        }
+    }
+});
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <!-- JS AOS -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800, // Durasi animasi (milidetik)
+    once: true     // Animasi hanya jalan 1x saat pertama kali di-scroll
+  });
+</script>
+
+<script>
+    function searchStudent() {
+        // 1. Ambil kata kunci dari kotak pencarian (diubah ke huruf kecil)
+        let input = document.getElementById('studentSearch').value.toLowerCase().trim();
+        
+        // 2. Ambil semua elemen kartu siswa
+        let cards = document.getElementsByClassName('student-card');
+        let foundCount = 0;
+
+        // 3. Loop/periksa setiap kartu siswa satu per satu
+        for (let i = 0; i < cards.length; i++) {
+            // Ambil teks nama dari elemen .student-name
+            let nameElement = cards[i].getElementsByClassName('student-name')[0];
+            
+            if (nameElement) {
+                let nameText = nameElement.innerText.toLowerCase();
+                
+                // Jika nama cocok dengan kata kunci yang diketik
+                if (nameText.includes(input)) {
+                    cards[i].style.display = ""; // Tampilkan kartu
+                    foundCount++;
+                } else {
+                    cards[i].style.display = "none"; // Sembunyikan kartu
+                }
+            }
+        }
+
+        // 4. (Opsional) Tampilkan pesan jika nama tidak ditemukan
+        let noResultMsg = document.getElementById('noResult');
+        if (noResultMsg) {
+            if (foundCount === 0 && input !== "") {
+                noResultMsg.style.display = "block";
+            } else {
+                noResultMsg.style.display = "none";
+            }
+        }
+    }
+</script>
+<script>
+
+
+    // 3. Fitur Search (Saat diketik, otomatis mencari dari SEMUA 34 siswa)
+    function searchStudent() {
+        let input = document.getElementById('studentSearch').value.toLowerCase().trim();
+        let cards = document.getElementsByClassName('student-card');
+        let btnToggle = document.getElementById('btnToggle');
+
+        // Jika kolom search kosong, kembalikan ke batas 4 siswa saja
+        if (input === "") {
+            if (!isExpanded) {
+                applyLimit();
+                btnToggle.style.display = "block";
+            } else {
+                btnToggle.innerText = "Sembunyikan";
+            }
+            return;
+        }
+
+        // Sembunyikan tombol "Lihat Semua" saat mode pencarian aktif
+        btnToggle.style.display = "none";
+
+        // Filter nama dari seluruh kartu siswa
+        for (let i = 0; i < cards.length; i++) {
+            let nameElement = cards[i].getElementsByClassName('student-name')[0];
+            if (nameElement) {
+                let nameText = nameElement.innerText.toLowerCase();
+                if (nameText.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    // 4. Fungsi Klik Tombol "Lihat Semua" / "Sembunyikan"
+    function toggleShowAll() {
+        let cards = document.getElementsByClassName('student-card');
+        let btnToggle = document.getElementById('btnToggle');
+        let input = document.getElementById('studentSearch');
+
+        input.value = ""; // Reset pencarian jika tombol diklik
+
+        if (!isExpanded) {
+            // Tampilkan seluruh 34 siswa
+            for (let i = 0; i < cards.length; i++) {
+                cards[i].style.display = "";
+            }
+            btnToggle.innerText = "Sembunyikan Sebagian";
+            isExpanded = true;
+        } else {
+            // Kembali hanya menampilkan 4 siswa
+            applyLimit();
+            btnToggle.innerText = "Lihat Semua Siswa (34)";
+            isExpanded = false;
+        }
+    }
+</script>
+<script>
+    // 1. Jalankan fungsi penyembunyi saat halaman baru dibuka
+    document.addEventListener("DOMContentLoaded", function () {
+        limitToFour();
+    });
+
+    // 2. Fungsi untuk Mengunci Tampilan Hanya 4 Siswa Pertama
+    function limitToFour() {
+        let cards = document.getElementsByClassName('student-card');
+        for (let i = 0; i < cards.length; i++) {
+            if (i < 4) {
+                cards[i].style.display = ""; // Tampilkan 4 siswa pertama (2x2)
+            } else {
+                cards[i].style.display = "none"; // Sembunyikan siswa sisanya
+            }
+        }
+    }
+
+    // 3. Fungsi Pencarian (Search)
+    function searchStudent() {
+        let input = document.getElementById('studentSearch').value.toLowerCase().trim();
+        let cards = document.getElementsByClassName('student-card');
+
+        // Jika kolom search dibersihkan/kosong, kembalikan tampilan ke 4 siswa saja
+        if (input === "") {
+            limitToFour();
+            return;
+        }
+
+        // Jika ada teks yang diketik, cari dari SELURUH 34 siswa
+        for (let i = 0; i < cards.length; i++) {
+            let nameElement = cards[i].getElementsByClassName('student-name')[0];
+            if (nameElement) {
+                let nameText = nameElement.innerText.toLowerCase();
+                
+                if (nameText.includes(input)) {
+                    cards[i].style.display = ""; // Tampilkan jika nama cocok
+                } else {
+                    cards[i].style.display = "none"; // Sembunyikan jika tidak cocok
+                }
+            }
+        }
+    }
+</script>
+<script>
+
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        item.addEventListener('click', function() {
+          
+            navItems.forEach(nav => nav.classList.remove('active'));
+            
+            this.classList.add('active');
+        });
+    });
+</script>
+<!-- POP-UP MODE FOTO -->
+<div id="fotoModal" class="foto-modal">
+    <div class="foto-modal-content">
+        <span class="foto-close">&times;</span>
+        <img id="modalImg" src="" alt="Foto Siswa">
+        <p id="modalAbsen" class="modal-absen"></p>
+        <h3 id="modalNama" class="modal-nama"></h3>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("fotoModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalAbsen = document.getElementById("modalAbsen");
+    const modalNama = document.getElementById("modalNama");
+    const btnClose = document.querySelector(".foto-close");
+
+    function tampilkanModal(card, selectorLabel, selectorNama) {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", function () {
+            const img = this.querySelector("img");
+            const label = this.querySelector(selectorLabel);
+            const nama = this.querySelector(selectorNama);
+
+            modalImg.src = img ? img.src : "";
+            modalAbsen.textContent = label ? label.textContent : "";
+            modalNama.textContent = nama ? nama.textContent : "";
+
+            modal.style.display = "flex";
+        });
+    }
+
+    // 1. Kartu Anggota / Absen
+    document.querySelectorAll(".student-card").forEach(card => {
+        tampilkanModal(card, ".student-absent", ".student-name");
+    });
+
+    // 2. Kartu Struktur Organisasi (Wali Kelas & Pengurus)
+    document.querySelectorAll(".org-card").forEach(card => {
+        tampilkanModal(card, ".org-role", ".org-name");
+    });
+
+    // Tutup saat klik tombol X
+    btnClose.addEventListener("click", function () {
+        modal.style.display = "none";
+    });
+
+    // Tutup saat klik area gelap di luar foto
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+});
+</script>
+
+<!-- POP-UP KHUSUS GALERI (DENGAN TOMBOL NEXT/PREV) -->
+<div id="galleryModal" class="foto-modal">
+    <span class="gallery-nav gallery-prev" id="galleryPrev">&#10094;</span>
+    
+    <div class="gallery-modal-content">
+        <span class="foto-close" id="galleryClose">&times;</span>
+        <img id="galleryModalImg" src="" alt="Foto Galeri">
+        <p id="galleryCaption" class="modal-absen"></p>
+    </div>
+
+    <span class="gallery-nav gallery-next" id="galleryNext">&#10095;</span>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const galleryModal = document.getElementById("galleryModal");
+    const galleryModalImg = document.getElementById("galleryModalImg");
+    const galleryCaption = document.getElementById("galleryCaption");
+    const galleryClose = document.getElementById("galleryClose");
+    const btnPrev = document.getElementById("galleryPrev");
+    const btnNext = document.getElementById("galleryNext");
+
+    // Ganti selector ini jika ID/class section galeri di HTML kamu berbeda
+    const galleryImages = Array.from(
+        document.querySelectorAll("#galeri img, #gallery img, .gallery-grid img, .gallery-item img")
+    );
+
+    let currentIndex = 0;
+
+    function tampilkanFotoGaleri(index) {
+        if (galleryImages.length === 0) return;
+       if (index < 0 || index >= galleryImages.length) return;
+        currentIndex = index;
+        const img = galleryImages[currentIndex];
+        galleryModalImg.src = img.src;
+        // Menampilkan nomor foto (misal: Foto 1 / 6)
+        galleryCaption.textContent = `Foto ${currentIndex + 1} / ${galleryImages.length}`;
+        btnPrev.style.display = currentIndex === 0 ? "none" : "block";
+        btnNext.style.display = currentIndex === galleryImages.length - 1 ? "none" : "block";
+        galleryModal.style.display = "flex";
+    }
+
+    // Pasang event klik pada setiap foto galeri
+    galleryImages.forEach((img, index) => {
+        img.addEventListener("click", function () {
+            tampilkanFotoGaleri(index);
+        });
+    });
+
+    // Tombol segitiga kiri (Sebelumnya)
+    btnPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tampilkanFotoGaleri(currentIndex - 1);
+    });
+
+    // Tombol segitiga kanan (Selanjutnya)
+    btnNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        tampilkanFotoGaleri(currentIndex + 1);
+    });
+
+    // Tutup dengan tombol X
+    galleryClose.addEventListener("click", function () {
+        galleryModal.style.display = "none";
+    });
+
+    // Tutup jika klik area gelap di luar foto
+    galleryModal.addEventListener("click", function (e) {
+        if (e.target === galleryModal) {
+            galleryModal.style.display = "none";
+        }
+    });
+
+    // Bonus: Geser pakai tombol panah keyboard & tutup pakai Esc
+    document.addEventListener("keydown", function (e) {
+        if (galleryModal.style.display === "flex") {
+            if (e.key === "ArrowLeft" && currentIndex > 0) tampilkanFotoGaleri(currentIndex - 1);
+            if (e.key === "ArrowRight" && currentIndex < galleryImages.length - 1) tampilkanFotoGaleri(currentIndex + 1);
+            if (e.key === "Escape") galleryModal.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
